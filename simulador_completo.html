@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Créditos Premium</title>
+  <link rel="stylesheet" href="simulador_completo.css">
+</head>
+<body>
+
+<header>
+  <h1>Sistema Básico de Créditos</h1>
+</header> 
+
+<nav>
+  <button onclick="mostrarSeccion('parametros')">Parámetros</button>
+  <button onclick="mostrarSeccion('clientes')">Clientes</button>
+  <button onclick="mostrarSeccion('creditos')">Simulador</button>
+  <button onclick="mostrarSeccion('historial')">Créditos Registrados</button>
+</nav>
+
+<!-- SECCIÓN 1: PARÁMETROS -->
+<section id="parametros" class="activa">
+  <h2>Configurar Parámetros</h2>
+  <div class="card">
+    <label>Tasa de interés anual:</label><br>
+    <input type="number" id="tasaInteres" min="10" max="20" value="15">
+    <span>%</span>
+    <br>
+    <button class="primary" onclick="guardarTasa()">Guardar tasa</button>
+    <p id="mensajeTasa"></p>
+  </div>
+</section>
+
+<!-- SECCIÓN 2: CLIENTES -->
+<section id="clientes">
+  <h2>Registro de Clientes</h2>
+  <div class="grid-inputs">
+    <input type="text" id="txtCedula" placeholder="Cédula">
+    <input type="text" id="txtNombre" placeholder="Nombre">
+    <input type="text" id="txtApellido" placeholder="Apellido">
+    <input type="number" id="txtIngresos" placeholder="Ingresos Mensuales">
+    <input type="number" id="txtEgresos" placeholder="Egresos Mensuales">
+  </div>
+  <br>
+  <button class="primary" onclick="guardarCliente()">Guardar cliente</button>
+  <button onclick="limpiar()">Limpiar Formulario</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cédula</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Ingresos</th>
+        <th>Egresos</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaClientes"></tbody>
+  </table>
+</section>
+
+<!-- SECCIÓN 3: SIMULACIÓN DE CRÉDITO -->
+<section id="creditos">
+  <h2>Simulación de Crédito</h2>
+  <div class="card">
+    <input type="text" id="txtCedulaBusqueda" placeholder="Cédula del cliente">
+    <button onclick="buscarClienteCredito()">Buscar Cliente</button>
+  </div>
+  
+  <div id="datosClienteCredito" class="card"></div>
+  
+  <div id="formularioCredito" style="margin-top:20px;">
+    <input type="number" id="txtMonto" placeholder="Monto solicitado">
+    <input type="number" id="txtPlazo" placeholder="Plazo (meses)">
+    <br>
+    <button class="primary" onclick="simularCredito()">Calcular Crédito</button>
+  </div>
+
+  <div id="resultadoCredito"></div>
+  <button id="btnAsignar" onclick="asignarCredito()" disabled>Asignar Crédito</button>
+</section>
+
+<!-- SECCIÓN 4: HISTORIAL -->
+<section id="historial">
+  <h2>Historial de Créditos Registrados</h2>
+  <div class="card">
+    <input type="text" id="txtBusquedaHistorial" placeholder="Cédula para filtrar">
+    <button onclick="buscarCreditosCliente()">Buscar por Cliente</button>
+    <button onclick="pintarTodosLosCreditos()">Ver Todo el Historial</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cédula</th>
+        <th>Cliente</th>
+        <th>Monto</th>
+        <th>Tasa</th>
+        <th>Plazo</th>
+        <th>Cuota</th>
+      </tr>
+    </thead>
+    <tbody id="tablaHistorial"></tbody>
+  </table>
+</section>
+
+<script src="utilitarios.js"></script>
+<script src="simulador_completo.js"></script>
+</body>
+</html>
