@@ -17,7 +17,12 @@
   <button onclick="mostrarSeccion('clientes')">Clientes</button>
   <button onclick="mostrarSeccion('creditos')">Simulador</button>
   <button onclick="mostrarSeccion('historial')">Créditos Registrados</button>
+  <button onclick="mostrarSeccion('acercaDe')">Acerca de</button>
 </nav>
+
+
+
+
 
 <!-- SECCIÓN 1: PARÁMETROS -->
 <section id="parametros" class="activa">
@@ -30,7 +35,16 @@
     <button class="primary" onclick="guardarTasa()">Guardar tasa</button>
     <p id="mensajeTasa"></p>
   </div>
+  <div class="card" style="margin-top: 20px;">
+    <label>Monto Máximo de Crédito:</label><br>
+    <input type="number" id="txtMontoMaximo" min="1" value="50000">
+    <span>USD</span>
+    <br>
+    <button class="primary" onclick="guardarMontoMaximo()">Guardar monto máximo</button>
+    <p id="mensajeMontoMax"></p>
+  </div>
 </section>
+
 
 <!-- SECCIÓN 2: CLIENTES -->
 <section id="clientes">
@@ -39,6 +53,7 @@
     <input type="text" id="txtCedula" placeholder="Cédula">
     <input type="text" id="txtNombre" placeholder="Nombre">
     <input type="text" id="txtApellido" placeholder="Apellido">
+    <input type="text" id="txtNumero" placeholder="Número de Teléfono">
     <input type="number" id="txtIngresos" placeholder="Ingresos Mensuales">
     <input type="number" id="txtEgresos" placeholder="Egresos Mensuales">
   </div>
@@ -52,6 +67,7 @@
         <th>Cédula</th>
         <th>Nombre</th>
         <th>Apellido</th>
+        <th>Número de Teléfono</th>
         <th>Ingresos</th>
         <th>Egresos</th>
         <th>Acciones</th>
@@ -89,6 +105,7 @@
     <input type="text" id="txtBusquedaHistorial" placeholder="Cédula para filtrar">
     <button onclick="buscarCreditosCliente()">Buscar por Cliente</button>
     <button onclick="pintarTodosLosCreditos()">Ver Todo el Historial</button>
+    <button class="primary" onclick="mostrarCreditosVIP()">Créditos VIP</button>
   </div>
 
   <table>
@@ -104,6 +121,31 @@
     </thead>
     <tbody id="tablaHistorial"></tbody>
   </table>
+</section>
+
+<!-- SECCIÓN 5: ACERCA DE -->
+<section id="acercaDe">
+  <h2>Perfil del Desarrollador</h2>
+  <div class="developer-card">
+        <div class="dev-avatar">
+      <img src="developer.jpg" alt="Foto del Desarrollador" id="imgDesarrollador">
+    </div>
+
+    <div class="dev-info">
+      <h3>Xavier Palacios</h3>
+      <h4>Ingeniería en Desarrollo de Software</h4>
+      <p class="dev-phrase">"Transformando líneas de código en soluciones financieras de alto rendimiento."</p>
+      <div class="dev-meta">
+        <p><strong>Especialidad:</strong> Desarrollo Frontend & UX/UI</p>
+        <p><strong>Entorno:</strong> JavaScript Moderno / CSS Avanzado</p>
+      </div>
+      <div class="dev-social">
+        <a href="https://github.com/xavopalacios" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/dennis-xavier-palacios-cardenas-661524329/" target="_blank">LinkedIn</a>
+        <a href="mailto:xavopalacios@gmail.com">Contacto</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <script src="utilitarios.js"></script>
